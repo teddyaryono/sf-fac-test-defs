@@ -1,7 +1,0 @@
-apiVersion: factory/v1
-kind: Agent
-metadata:
-  name: broken-agent
-spec:
-  role: wizard
-  systemPrompt: too short
