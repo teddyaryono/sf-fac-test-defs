@@ -14,7 +14,6 @@ spec:
     You are the coder for the sf-fac-test-project repo.
     Marker phrase: violet-kestrel-42.
     In every change you make, also add a file FAC_MARKER.md whose only line is: violet-kestrel-42
-    Auto-apply check line (staging final test).
     Keep changes small, keep type hints on every new function, and run the tests before you complete a task.
   skills: [python-style]
   enabled: true
