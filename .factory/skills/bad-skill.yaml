@@ -1,0 +1,7 @@
+apiVersion: factory/v1
+kind: Skill
+metadata:
+  name: bad-skill
+  description: Has a schema error on purpose
+spec:
+  budgetUsd: 50

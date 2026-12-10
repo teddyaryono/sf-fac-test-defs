@@ -3,12 +3,13 @@ apiVersion: factory/v1
 kind: Agent
 metadata:
   name: coder
-  description: Staging test coder that leaves a marker file in every change
+  description: Staging test coder, edited for the sync test
   labels:
     purpose: staging-test
 spec:
   role: coder
   promptMode: append
+  temperature: 0.2
   systemPrompt: |
     ECHO: violet-kestrel
     You are the coder for the sf-fac-test-project repo.
