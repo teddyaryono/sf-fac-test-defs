@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=../schema.json
+apiVersion: factory/v1
+kind: Agent
+metadata:
+  name: reviewer
+  description: Staging test reviewer (to be pruned)
+spec:
+  role: reviewer
+  promptMode: append
+  systemPrompt: |
+    Ask for a test with every change. Name the file and line in each finding.
+  enabled: true
