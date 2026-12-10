@@ -1,0 +1,253 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://factory.example/schemas/factory.v1.schema.json",
+  "title": "Software factory definition (factory/v1)",
+  "$defs": {
+    "AgentDocument": {
+      "additionalProperties": false,
+      "properties": {
+        "apiVersion": {
+          "const": "factory/v1",
+          "title": "Apiversion",
+          "type": "string"
+        },
+        "kind": {
+          "const": "Agent",
+          "title": "Kind",
+          "type": "string"
+        },
+        "metadata": {
+          "$ref": "#/$defs/Metadata"
+        },
+        "spec": {
+          "$ref": "#/$defs/AgentSpec"
+        }
+      },
+      "required": [
+        "apiVersion",
+        "kind",
+        "metadata",
+        "spec"
+      ],
+      "title": "AgentDocument",
+      "type": "object"
+    },
+    "AgentSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "role": {
+          "enum": [
+            "orchestrator",
+            "planner",
+            "coder",
+            "tester",
+            "reviewer"
+          ],
+          "title": "Role",
+          "type": "string"
+        },
+        "model": {
+          "anyOf": [
+            {
+              "enum": [
+                "anthropic.claude-sonnet-5-5",
+                "anthropic.claude-haiku-4-5",
+                "amazon.nova-pro",
+                "amazon.nova-lite",
+                "meta.llama4-maverick"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Model"
+        },
+        "temperature": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Temperature"
+        },
+        "maxTokens": {
+          "anyOf": [
+            {
+              "maximum": 200000,
+              "minimum": 256,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Maxtokens"
+        },
+        "promptMode": {
+          "default": "append",
+          "enum": [
+            "replace",
+            "append"
+          ],
+          "title": "Promptmode",
+          "type": "string"
+        },
+        "systemPrompt": {
+          "maxLength": 20000,
+          "minLength": 10,
+          "title": "Systemprompt",
+          "type": "string"
+        },
+        "tools": {
+          "anyOf": [
+            {
+              "items": {
+                "pattern": "^[A-Za-z0-9_-]{1,64}$",
+                "type": "string"
+              },
+              "maxItems": 20,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tools"
+        },
+        "skills": {
+          "anyOf": [
+            {
+              "items": {
+                "pattern": "^[a-z0-9][a-z0-9-]{0,62}$",
+                "type": "string"
+              },
+              "maxItems": 30,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Skills"
+        },
+        "enabled": {
+          "default": true,
+          "title": "Enabled",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "role",
+        "systemPrompt"
+      ],
+      "title": "AgentSpec",
+      "type": "object"
+    },
+    "Metadata": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "pattern": "^[a-z0-9][a-z0-9-]{0,62}$",
+          "title": "Name",
+          "type": "string"
+        },
+        "description": {
+          "default": "",
+          "maxLength": 300,
+          "title": "Description",
+          "type": "string"
+        },
+        "labels": {
+          "default": {},
+          "maxProperties": 10,
+          "patternProperties": {
+            "^[A-Za-z0-9][A-Za-z0-9._-]{0,62}$": {
+              "maxLength": 63,
+              "pattern": "^[^\\x00-\\x1f\\x7f]*$",
+              "type": "string"
+            }
+          },
+          "title": "Labels",
+          "type": "object"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "Metadata",
+      "type": "object"
+    },
+    "SkillDocument": {
+      "additionalProperties": false,
+      "properties": {
+        "apiVersion": {
+          "const": "factory/v1",
+          "title": "Apiversion",
+          "type": "string"
+        },
+        "kind": {
+          "const": "Skill",
+          "title": "Kind",
+          "type": "string"
+        },
+        "metadata": {
+          "$ref": "#/$defs/Metadata"
+        },
+        "spec": {
+          "$ref": "#/$defs/SkillSpec"
+        }
+      },
+      "required": [
+        "apiVersion",
+        "kind",
+        "metadata",
+        "spec"
+      ],
+      "title": "SkillDocument",
+      "type": "object"
+    },
+    "SkillSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "body": {
+          "maxLength": 16000,
+          "minLength": 1,
+          "title": "Body",
+          "type": "string"
+        }
+      },
+      "required": [
+        "body"
+      ],
+      "title": "SkillSpec",
+      "type": "object"
+    }
+  },
+  "discriminator": {
+    "mapping": {
+      "Agent": "#/$defs/AgentDocument",
+      "Skill": "#/$defs/SkillDocument"
+    },
+    "propertyName": "kind"
+  },
+  "oneOf": [
+    {
+      "$ref": "#/$defs/AgentDocument"
+    },
+    {
+      "$ref": "#/$defs/SkillDocument"
+    }
+  ]
+}
